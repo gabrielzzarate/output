@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { Output, Turn, type DiffRenderer, type Highlighter, type Part } from "@output/react";
+import { Output, Turn, type DiffRenderer, type Highlighter, type Part } from "output-ui/react";
 import { samples, tokenize } from "./samples";
 import { agentPrompt, finalAgentParts, playAgentTurn } from "./agent";
 
@@ -38,11 +38,11 @@ export function App() {
   // Shiki loads after first paint and never blocks text.
   useEffect(() => {
     let cancelled = false;
-    import("@output/core/shiki")
+    import("output-ui/shiki")
       .then(({ createShikiHighlighter }) => createShikiHighlighter())
       .then((h) => !cancelled && setHighlight(() => h));
     // Pierre's diff renderer loads lazily too.
-    import("@output/core/diffs").then(({ createPierreDiffRenderer }) => !cancelled && setDiffRenderer(() => createPierreDiffRenderer()));
+    import("output-ui/diffs").then(({ createPierreDiffRenderer }) => !cancelled && setDiffRenderer(() => createPierreDiffRenderer()));
     return () => {
       cancelled = true;
     };

@@ -1,5 +1,5 @@
-import { renderMarkdown } from "@output/core";
-import { Output } from "@output/react";
+import { renderMarkdown } from "output-ui";
+import { Output } from "output-ui/react";
 import { useState } from "react";
 import { Callout, Code, Example, H2, Md, PageHeader } from "../components/doc";
 import { useReplay } from "../components/replay";
@@ -84,7 +84,7 @@ function RepairExample() {
       label="Live"
       title="Slow stream, half-typed syntax"
       code={`
-        import { repairTail, renderMarkdown } from "@output/core";
+        import { repairTail, renderMarkdown } from "output-ui";
 
         // What <Output> does for the live block on every update:
         const html = renderMarkdown(repairTail(liveBlockSource));

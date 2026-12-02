@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { act, render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { Turn } from "../src/index";
+import { Turn } from "../../src/react/index";
 
 const tick = () => act(() => new Promise((r) => setTimeout(r, 30)));
 

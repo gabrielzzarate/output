@@ -6,8 +6,8 @@ export function CoreApi() {
     <>
       <PageHeader
         eyebrow="Reference"
-        title="@output/core"
-        lede="The framework-free renderer, its views, and the pieces they're built from. Three entry points: the main one, /shiki, and /diffs."
+        title="output-ui"
+        lede="The framework-free renderer, its views, and the pieces they're built from. Four entry points: the main one, /linebreak, /shiki, and /diffs."
       />
 
       <H2>Rendering</H2>
@@ -83,7 +83,7 @@ export function CoreApi() {
       </Entry>
 
       <H2>Highlighting and diffs</H2>
-      <Entry name="createShikiHighlighter" signature={`import { createShikiHighlighter } from "@output/core/shiki";
+      <Entry name="createShikiHighlighter" signature={`import { createShikiHighlighter } from "output-ui/shiki";
 
 createShikiHighlighter(options?: {
   themes?: { light: BundledTheme; dark: BundledTheme }; // github-light, github-dark-dimmed
@@ -91,7 +91,7 @@ createShikiHighlighter(options?: {
 }): Promise<Highlighter>`}>
         <Md>{`Needs \`shiki\` installed. Languages outside \`langs\` load the first time they appear; unknown ones fall back to plain text. Common aliases (\`ts\`, \`sh\`, \`py\`, \`yml\`, and so on) are understood.`}</Md>
       </Entry>
-      <Entry name="createPierreDiffRenderer" signature={`import { createPierreDiffRenderer } from "@output/core/diffs";
+      <Entry name="createPierreDiffRenderer" signature={`import { createPierreDiffRenderer } from "output-ui/diffs";
 
 createPierreDiffRenderer(options?: {
   diffStyle?: "unified" | "split"; // "unified"
@@ -141,7 +141,7 @@ escapeHtml(text: string): string`} />
 
       <H2>Line breaking</H2>
       <Md>{`
-        The Knuth-Plass implementation stands on its own. Describe a paragraph as boxes (words), glue (stretchable spaces), and
+        The Knuth-Plass implementation stands on its own, in \`output-ui/linebreak\`. Describe a paragraph as boxes (words), glue (stretchable spaces), and
         penalties (possible breaks, such as hyphens), and get back the optimal breaks.
       `}</Md>
       <Entry name="breakLines" signature={`breakLines(items: Item[], lineWidth: number | ((line: number) => number), options?: BreakOptions): Break[] | null`}>
@@ -156,7 +156,7 @@ escapeHtml(text: string): string`} />
           ]}
         />
         <Code lang="ts">{`
-          import { box, glue, penalty, breakParagraph } from "@output/core";
+          import { box, glue, penalty, breakParagraph } from "output-ui/linebreak";
 
           const space = glue(4, 2, 1);
           const items = [box(30), space, box(52), space, box(18), glue(0, 10000, 0), penalty(0, -10000, true)];

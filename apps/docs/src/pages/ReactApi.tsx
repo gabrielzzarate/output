@@ -5,7 +5,7 @@ export const optionRows: PropRow[] = [
   { name: "justify", type: `"auto" | boolean`, default: `"auto"`, description: "Optimal justification for settled paragraphs. \"auto\" justifies only when the column is at least minJustifyWidth ems wide." },
   { name: "hyphenate", type: "Hyphenator | false", default: "English", description: "Splits a word into the fragments it may break between. false turns hyphenation off but keeps justification." },
   { name: "highlight", type: "(code, lang) => string | Promise<string>", default: "none", description: "Returns highlighted HTML for the inside of a <code> element. Only settled code blocks are highlighted." },
-  { name: "diff", type: "DiffRenderer", default: "built-in view", description: "Renders finished diffs, for example createPierreDiffRenderer() from @output/core/diffs." },
+  { name: "diff", type: "DiffRenderer", default: "built-in view", description: "Renders finished diffs, for example createPierreDiffRenderer() from output-ui/diffs." },
   { name: "lang", type: "string", default: `"en"`, description: "Sets lang on the root, for browser hyphenation and screen readers." },
   { name: "minJustifyWidth", type: "number", default: "22", description: "The narrowest column, in ems, that \"auto\" will justify." },
 ];
@@ -15,10 +15,10 @@ export function ReactApi() {
     <>
       <PageHeader
         eyebrow="Reference"
-        title="@output/react"
-        lede="Components for React 18 and newer. Each is a thin layer over a view from @output/core."
+        title="output-ui/react"
+        lede="Components for React 18 and newer. Each is a thin layer over a view from output-ui."
       />
-      <Code lang="ts">{`import { Output, Turn, ToolCall, Reasoning, Diff } from "@output/react";`}</Code>
+      <Code lang="ts">{`import { Output, Turn, ToolCall, Reasoning, Diff } from "output-ui/react";`}</Code>
 
       <H2>Output</H2>
       <Entry name="<Output>" signature={`<Output source={text} streaming={isStreaming} {...options} />`}>
@@ -34,7 +34,7 @@ export function ReactApi() {
           ]}
         />
         <Code>{`
-          import type { Output as OutputHandle } from "@output/core";
+          import type { Output as OutputHandle } from "output-ui";
 
           const ref = useRef<OutputHandle>(null);
 

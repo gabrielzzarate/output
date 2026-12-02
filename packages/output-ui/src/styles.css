@@ -1,5 +1,5 @@
 /*
- * @output/core base styles.
+ * output-ui styles: the base styles, then the reader and compact themes.
  * Every visual decision is a custom property on .ov-output, so a theme is
  * just a set of overrides. Fonts are not bundled: load the faces you want
  * (see README) and the stacks below pick them up.
@@ -351,3 +351,28 @@
   .ov-tool-status, .ov-reasoning-label { animation: none !important; }
   .ov-tool-chevron, .ov-reasoning > summary::after { transition: none; }
 }
+
+/* Themes. Pick one with the theme option, which sets data-ov-theme on the root. */
+
+/* Reader: serif prose for long-form reading, generous leading, justified paragraphs. */
+:is(.ov-output, .ov-turn)[data-ov-theme="reader"] {
+  --ov-font-prose: "Literata Variable", "Literata", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --ov-size: 1.0625rem;
+  --ov-leading: 1.65;
+  --ov-measure: 40rem;
+}
+
+/* Compact: a sans for dense chat sidebars and coding harnesses. Still
+   hyphenated and well spaced, but sized for narrow panes. */
+:is(.ov-output, .ov-turn)[data-ov-theme="compact"] {
+  --ov-font-prose: var(--ov-font-ui);
+  --ov-size: 0.9375rem;
+  --ov-leading: 1.55;
+  --ov-measure: 46rem;
+  --ov-block-gap: 0.85em;
+  --ov-code-size: 0.86em;
+  letter-spacing: -0.003em;
+}
+:is(.ov-output, .ov-turn)[data-ov-theme="compact"] h1 { font-size: 1.3em; }
+:is(.ov-output, .ov-turn)[data-ov-theme="compact"] h2 { font-size: 1.14em; }
+:is(.ov-output, .ov-turn)[data-ov-theme="compact"] h3 { font-size: 1em; }

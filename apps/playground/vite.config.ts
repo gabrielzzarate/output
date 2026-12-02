@@ -8,10 +8,11 @@ export default defineConfig({
   resolve: {
     // Work against package sources so edits show up instantly.
     alias: [
-      { find: /^@output\/core$/, replacement: src("../../packages/core/src/index.ts") },
-      { find: /^@output\/core\/shiki$/, replacement: src("../../packages/core/src/shiki.ts") },
-      { find: /^@output\/core\/diffs$/, replacement: src("../../packages/core/src/diffs.ts") },
-      { find: /^@output\/react$/, replacement: src("../../packages/react/src/index.tsx") },
+      { find: /^output-ui$/, replacement: src("../../packages/output-ui/src/index.ts") },
+      { find: /^output-ui\/react$/, replacement: src("../../packages/output-ui/src/react/index.tsx") },
+      { find: /^output-ui\/linebreak$/, replacement: src("../../packages/output-ui/src/linebreak/index.ts") },
+      { find: /^output-ui\/shiki$/, replacement: src("../../packages/output-ui/src/shiki.ts") },
+      { find: /^output-ui\/diffs$/, replacement: src("../../packages/output-ui/src/diffs.ts") },
     ],
   },
 });

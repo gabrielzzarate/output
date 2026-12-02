@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { Part } from "@output/react";
+import type { Part } from "output-ui/react";
 import { tokenize } from "../content/samples";
 import { finalAgentParts, playAgentTurn } from "../content/agent";
 

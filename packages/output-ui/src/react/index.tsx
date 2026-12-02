@@ -1,7 +1,7 @@
-import { createOutput, type Output as OutputHandle, type OutputOptions } from "@output/core";
+import { createOutput, type Output as OutputHandle, type OutputOptions } from "../index";
 import { forwardRef, useEffect, useImperativeHandle, useLayoutEffect, useRef, type CSSProperties } from "react";
 
-export type { OutputOptions, Highlighter } from "@output/core";
+export type { OutputOptions, Highlighter } from "../index";
 
 export type OutputSource = string | AsyncIterable<string> | ReadableStream<string>;
 
@@ -121,4 +121,4 @@ async function* readStream(stream: ReadableStream<string>): AsyncIterable<string
 
 export { Turn, type TurnProps, type TurnComponents } from "./turn";
 export { ToolCall, Reasoning, Diff, type ToolCallProps, type ReasoningProps, type DiffProps } from "./views";
-export type { Part, TextPart, ReasoningPart, ToolPart, DiffPart, DiffInput, DiffRenderer } from "@output/core";
+export type { Part, TextPart, ReasoningPart, ToolPart, DiffPart, DiffInput, DiffRenderer } from "../index";

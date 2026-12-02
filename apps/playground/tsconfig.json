@@ -2,13 +2,28 @@
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
     "declaration": false,
-    "types": ["vite/client"],
+    "types": [
+      "vite/client"
+    ],
     "paths": {
-      "@output/core": ["../../packages/core/src/index.ts"],
-      "@output/core/shiki": ["../../packages/core/src/shiki.ts"],
-      "@output/core/diffs": ["../../packages/core/src/diffs.ts"],
-      "@output/react": ["../../packages/react/src/index.tsx"]
+      "output-ui": [
+        "../../packages/output-ui/src/index.ts"
+      ],
+      "output-ui/react": [
+        "../../packages/output-ui/src/react/index.tsx"
+      ],
+      "output-ui/linebreak": [
+        "../../packages/output-ui/src/linebreak/index.ts"
+      ],
+      "output-ui/shiki": [
+        "../../packages/output-ui/src/shiki.ts"
+      ],
+      "output-ui/diffs": [
+        "../../packages/output-ui/src/diffs.ts"
+      ]
     }
   },
-  "include": ["src"]
+  "include": [
+    "src"
+  ]
 }

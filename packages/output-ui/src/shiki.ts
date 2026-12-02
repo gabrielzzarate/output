@@ -15,7 +15,7 @@ const ALIASES: Record<string, string> = { sh: "bash", shell: "bash", zsh: "bash"
  * your main bundle:
  *
  * ```ts
- * const { createShikiHighlighter } = await import("@output/core/shiki");
+ * const { createShikiHighlighter } = await import("output-ui/shiki");
  * out.update({ highlight: await createShikiHighlighter() });
  * ```
  */

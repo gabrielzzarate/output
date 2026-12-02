@@ -1,4 +1,4 @@
-import { Diff, Output } from "@output/react";
+import { Diff, Output } from "output-ui/react";
 import { useState } from "react";
 import { Callout, Code, Example, H2, Md, PageHeader, Seg } from "../components/doc";
 import { useRuntime } from "../runtime";
@@ -40,7 +40,7 @@ export function DiffsAndCode() {
 
       <H2>Code highlighting</H2>
       <Md>{`
-        Highlighting is a function from code and language to HTML: \`(code, lang) => html\`, sync or async. The \`@output/core/shiki\`
+        Highlighting is a function from code and language to HTML: \`(code, lang) => html\`, sync or async. The \`output-ui/shiki\`
         entry builds one from Shiki, with light and dark themes that follow the color scheme. Load it lazily, so Shiki's grammars
         never sit between the reader and the first words.
       `}</Md>
@@ -48,7 +48,7 @@ export function DiffsAndCode() {
         const [highlight, setHighlight] = useState<Highlighter>();
 
         useEffect(() => {
-          import("@output/core/shiki")
+          import("output-ui/shiki")
             .then(({ createShikiHighlighter }) => createShikiHighlighter())
             .then((h) => setHighlight(() => h));
         }, []);
@@ -81,7 +81,7 @@ export function DiffsAndCode() {
         const [diff, setDiff] = useState<DiffRenderer>();
 
         useEffect(() => {
-          import("@output/core/diffs").then(({ createPierreDiffRenderer }) =>
+          import("output-ui/diffs").then(({ createPierreDiffRenderer }) =>
             setDiff(() => createPierreDiffRenderer({ diffStyle: "unified" })),
           );
         }, []);
@@ -100,8 +100,8 @@ export function DiffsAndCode() {
         unified \`patch\` or an \`oldFile\` and \`newFile\` pair.
       `}</Md>
       <Code lang="ts">{`
-        import type { DiffRenderer } from "@output/core";
-        import { toPatch } from "@output/core";
+        import type { DiffRenderer } from "output-ui";
+        import { toPatch } from "output-ui";
 
         const myRenderer: DiffRenderer = {
           render(container, input, { scheme }) {

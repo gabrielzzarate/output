@@ -1,7 +1,7 @@
 {
-  "name": "@output/core",
+  "name": "output-ui",
   "version": "0.1.0",
-  "description": "Streaming renderer that typesets LLM output: prose, code, and optimal line breaking.",
+  "description": "Streaming renderer that typesets LLM output: prose, code, diffs, reasoning and tool calls, with optimal line breaking.",
   "type": "module",
   "license": "MIT",
   "sideEffects": [
@@ -12,23 +12,30 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
+    "./react": {
+      "types": "./dist/react/index.d.ts",
+      "import": "./dist/react/index.js"
+    },
+    "./linebreak": {
+      "types": "./dist/linebreak/index.d.ts",
+      "import": "./dist/linebreak/index.js"
+    },
     "./shiki": {
       "types": "./dist/shiki.d.ts",
       "import": "./dist/shiki.js"
     },
-    "./styles.css": "./src/styles/base.css",
-    "./themes/*": "./src/styles/themes/*",
     "./diffs": {
       "types": "./dist/diffs.d.ts",
       "import": "./dist/diffs.js"
-    }
+    },
+    "./styles.css": "./src/styles.css"
   },
   "files": [
     "dist",
-    "src/styles"
+    "src/styles.css"
   ],
   "scripts": {
-    "build": "tsup src/index.ts src/shiki.ts src/diffs.ts --format esm --dts --clean",
+    "build": "tsup src/index.ts src/react/index.tsx src/linebreak/index.ts src/shiki.ts src/diffs.ts --format esm --dts --clean",
     "test": "vitest run",
     "typecheck": "tsc --noEmit -p ."
   },
@@ -38,22 +45,31 @@
   },
   "devDependencies": {
     "@pierre/diffs": "^1.7.1",
+    "@testing-library/react": "^16.3.3",
     "@types/hyphen": "^1.14.0",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
     "jsdom": "^31.0.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "shiki": "^4.6.0",
     "tsup": "^9.0.0",
     "typescript": "^5.9.3",
     "vitest": "^5.1.2"
   },
   "peerDependencies": {
-    "shiki": "^4.6.0",
-    "@pierre/diffs": "^1.7.1"
+    "@pierre/diffs": "^1.7.1",
+    "react": ">=18",
+    "shiki": "^4.6.0"
   },
   "peerDependenciesMeta": {
-    "shiki": {
+    "@pierre/diffs": {
       "optional": true
     },
-    "@pierre/diffs": {
+    "react": {
+      "optional": true
+    },
+    "shiki": {
       "optional": true
     }
   }
