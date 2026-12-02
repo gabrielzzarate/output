@@ -121,7 +121,7 @@ Only settled code blocks are highlighted. Code that is still streaming shows as 
 ```bash
 pnpm install
 pnpm dev          # playground at http://localhost:5173
-pnpm docs         # docs site at http://localhost:5173
+pnpm docs:dev     # docs site at http://localhost:5173
 pnpm test
 pnpm typecheck
 pnpm build

@@ -1,5 +1,14 @@
 import { useEffect, useSyncExternalStore } from "react";
 
+/**
+ * The review build (`pnpm docs:review`) is hosted inside a sandboxed frame that
+ * only passes a plain `#name` through, so it keeps the route in memory instead
+ * of in the address bar.
+ */
+const memory = import.meta.env.VITE_ROUTER === "memory";
+let memoryPath = "/";
+let memoryHash = "";
+
 const listeners = new Set<() => void>();
 const subscribe = (fn: () => void) => {
   listeners.add(fn);
@@ -10,19 +19,33 @@ const subscribe = (fn: () => void) => {
   };
 };
 
+const currentPath = () => (memory ? memoryPath : location.pathname);
+
+/** The `#fragment` of the current route, including the `#`, or "". */
+export const currentHash = () => (memory ? memoryHash : location.hash);
+
+const scrollToHash = (hash: string) =>
+  document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView({ behavior: "smooth" });
+
 export function navigate(to: string) {
-  const url = new URL(to, location.href);
-  if (url.pathname === location.pathname && url.hash) {
-    history.pushState(null, "", url);
-    document.getElementById(decodeURIComponent(url.hash.slice(1)))?.scrollIntoView({ behavior: "smooth" });
+  const url = new URL(to, location.origin + currentPath());
+  if (url.pathname === currentPath() && url.hash) {
+    if (memory) memoryHash = url.hash;
+    else history.pushState(null, "", url);
+    scrollToHash(url.hash);
     return;
   }
-  history.pushState(null, "", url);
+  if (memory) {
+    memoryPath = url.pathname;
+    memoryHash = url.hash;
+  } else {
+    history.pushState(null, "", url);
+  }
   for (const fn of listeners) fn();
 }
 
 export function usePath(): string {
-  return useSyncExternalStore(subscribe, () => location.pathname.replace(/\/+$/, "") || "/", () => "/");
+  return useSyncExternalStore(subscribe, () => currentPath().replace(/\/+$/, "") || "/", () => "/");
 }
 
 /**
@@ -34,7 +57,9 @@ export function useLinkInterception() {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const a = (event.target as Element | null)?.closest?.("a");
       if (!a || a.target === "_blank" || a.hasAttribute("download")) return;
-      const url = new URL(a.href, location.href);
+      const href = a.getAttribute("href");
+      if (!href) return;
+      const url = new URL(href, location.origin + currentPath());
       if (url.origin !== location.origin) return;
       event.preventDefault();
       navigate(url.pathname + url.hash);

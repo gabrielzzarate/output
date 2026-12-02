@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useState, type ComponentType } from "react";
-import { usePath, useLinkInterception } from "./router";
+import { currentHash, usePath, useLinkInterception } from "./router";
 import { useRuntime } from "./runtime";
 import { Home } from "./pages/Home";
 import { GettingStarted } from "./pages/GettingStarted";
@@ -58,9 +58,10 @@ export function App() {
 
   useEffect(() => {
     document.title = isHome ? "output: typeset LLM output" : `${page?.title ?? "Not found"} · output`;
-    if (location.hash) {
+    const hash = currentHash();
+    if (hash) {
       // Wait for the page to lay out before jumping to an anchor.
-      requestAnimationFrame(() => document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView());
+      requestAnimationFrame(() => document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView());
     } else {
       window.scrollTo(0, 0);
     }

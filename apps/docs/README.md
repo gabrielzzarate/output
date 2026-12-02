@@ -3,7 +3,7 @@
 The documentation site for `output`: getting started, guides, the API reference, and live examples. Every paragraph is rendered by `<Output>` itself, against the package sources in this repo.
 
 ```bash
-pnpm docs         # from the repo root
+pnpm docs:dev     # from the repo root
 pnpm docs:build   # static build in apps/docs/dist
 ```
 
