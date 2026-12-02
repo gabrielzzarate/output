@@ -1,6 +1,6 @@
 # output
 
-Make LLM output read like a well-set book.
+Improve the readability of your agent output.
 
 `output` renders the stream a model produces (prose, code, diffs, reasoning, and tool calls) with the care of a good reading app: real text faces, a comfortable measure, consistent rhythm, and justified paragraphs set with the Knuth-Plass algorithm that TeX uses, instead of the browser's line-by-line justification that leaves rivers.
 
@@ -99,7 +99,7 @@ Only settled code blocks are highlighted. Code that is still streaming shows as 
 
 | Option | Default | |
 | --- | --- | --- |
-| `theme` | `"reader"` | `"reader"` (serif, book-like) or `"compact"` (sans, for narrow panes). Themes are CSS custom properties, so you can write your own. |
+| `theme` | `"reader"` | `"reader"` (serif, for long-form reading) or `"compact"` (sans, for narrow panes). Themes are CSS custom properties, so you can write your own. |
 | `justify` | `"auto"` | `"auto"` justifies when the column is at least `minJustifyWidth` ems wide. `true` always, `false` never. |
 | `hyphenate` | English | A function that splits a word into hyphenation fragments, or `false`. `createHyphenator()` wraps any [`hyphen`](https://www.npmjs.com/package/hyphen) language. |
 | `highlight` | none | `(code, lang) => html`, sync or async. |
@@ -121,7 +121,7 @@ Only settled code blocks are highlighted. Code that is still streaming shows as 
 ```bash
 pnpm install
 pnpm dev          # playground at http://localhost:5173
-pnpm docs         # docs site at http://localhost:5173
+pnpm docs:dev     # docs site at http://localhost:5173
 pnpm test
 pnpm typecheck
 pnpm build

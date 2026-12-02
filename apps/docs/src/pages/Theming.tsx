@@ -7,7 +7,7 @@ import { useRuntime } from "../runtime";
 const excerpt = skyAnswer.slice(0, skyAnswer.indexOf("\n\n- The sun"));
 
 const variables: [string, string, string][] = [
-  ["--ov-font-prose", "Literata, then book faces", "Body text."],
+  ["--ov-font-prose", "Literata, then system serifs", "Body text."],
   ["--ov-font-ui", "Inter, then system sans", "Tool rows, labels, table headers."],
   ["--ov-font-heading", "var(--ov-font-ui)", "Headings inside the output."],
   ["--ov-font-mono", "JetBrains Mono, then system mono", "Code and diffs."],
@@ -36,7 +36,7 @@ export function Theming() {
 
       <H2>Built-in themes</H2>
       <Md>{`
-        **Reader** is book-like: a serif with optical sizes, generous leading, and a 40rem measure. It is the default. **Compact**
+        **Reader** is built for long-form reading: a serif with optical sizes, generous leading, and a 40rem measure. It is the default. **Compact**
         swaps in the interface sans at a smaller size, for chat sidebars and coding harnesses. Import the CSS for each theme you use,
         then choose one with \`theme\`.
       `}</Md>
