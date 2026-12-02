@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
-import type { DiffRenderer, Highlighter } from "@output/react";
+import type { DiffRenderer, Highlighter } from "output-ui/react";
 
 export type Scheme = "light" | "dark";
 
@@ -44,12 +44,12 @@ export function RuntimeProvider({ children }: { children: ReactNode }) {
   // Both load after first paint, the way the library recommends.
   useEffect(() => {
     let cancelled = false;
-    import("@output/core/shiki")
+    import("output-ui/shiki")
       .then(({ createShikiHighlighter }) =>
         createShikiHighlighter({ langs: ["tsx", "typescript", "bash", "css", "json", "diff"] }),
       )
       .then((h) => !cancelled && setHighlight(() => h));
-    import("@output/core/diffs").then(({ createPierreDiffRenderer }) => !cancelled && setDiff(() => createPierreDiffRenderer()));
+    import("output-ui/diffs").then(({ createPierreDiffRenderer }) => !cancelled && setDiff(() => createPierreDiffRenderer()));
     return () => {
       cancelled = true;
     };

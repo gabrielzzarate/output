@@ -1,5 +1,5 @@
-import { createOutput, type Output as OutputHandle } from "@output/core";
-import { Output, ToolCall, Turn, type TurnComponents } from "@output/react";
+import { createOutput, type Output as OutputHandle } from "output-ui";
+import { Output, ToolCall, Turn, type TurnComponents } from "output-ui/react";
 import { useEffect, useRef, useState } from "react";
 import { Example, PageHeader, Seg } from "../components/doc";
 import { useAgentReplay, useReplay } from "../components/replay";
@@ -212,7 +212,7 @@ function VanillaExample() {
       label="No framework"
       title="createOutput with append and end"
       code={`
-        import { createOutput } from "@output/core";
+        import { createOutput } from "output-ui";
 
         const out = createOutput(document.querySelector("#answer"), { theme: "reader" });
 

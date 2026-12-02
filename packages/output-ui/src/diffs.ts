@@ -18,7 +18,7 @@ export interface PierreDiffOptions {
  * Load it lazily to keep it out of your main bundle:
  *
  * ```ts
- * const { createPierreDiffRenderer } = await import("@output/core/diffs");
+ * const { createPierreDiffRenderer } = await import("output-ui/diffs");
  * out.update({ diff: createPierreDiffRenderer() });
  * ```
  */

@@ -13,7 +13,7 @@ export interface DiffRenderContext {
 
 /**
  * Draws a finished diff into a container and returns a cleanup function.
- * `@output/core/diffs` provides one built on Pierre's diffs library.
+ * `output-ui/diffs` provides one built on Pierre's diffs library.
  */
 export interface DiffRenderer {
   render(container: HTMLElement, input: DiffInput, context: DiffRenderContext): () => void;

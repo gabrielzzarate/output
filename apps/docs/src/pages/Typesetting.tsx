@@ -1,4 +1,4 @@
-import { Output } from "@output/react";
+import { Output } from "output-ui/react";
 import { useState } from "react";
 import { Callout, Code, Example, H2, Md, PageHeader } from "../components/doc";
 import { readingAnswer } from "../content/samples";
@@ -59,7 +59,7 @@ export function Typesetting() {
         justification. Set \`lang\` too, so screen readers and the browser know the content's language.
       `}</Md>
       <Code>{`
-        import { createHyphenator } from "@output/core";
+        import { createHyphenator } from "output-ui";
         import { hyphenateSync as german } from "hyphen/de";
 
         const hyphenate = createHyphenator(german);
@@ -67,7 +67,7 @@ export function Typesetting() {
         <Output source={text} lang="de" hyphenate={hyphenate} />;
       `}</Code>
       <Callout title="Using the algorithm directly">{`
-        The line breaker is exported on its own. \`breakLines\` takes a list of boxes, glue, and penalties in the classic TeX model
+        The line breaker is exported on its own, from \`output-ui/linebreak\`. \`breakLines\` takes a list of boxes, glue, and penalties in the classic TeX model
         and returns the optimal breaks, so you can use it for canvas text, PDFs, or terminals. See
         [Line breaking](/docs/api/core#line-breaking) in the reference.
       `}</Callout>

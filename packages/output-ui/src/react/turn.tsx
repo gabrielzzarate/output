@@ -1,4 +1,4 @@
-import { normalizeParts, type DiffPart, type OutputOptions, type Part, type ReasoningPart, type TextPart, type ToolCallViewOptions, type ToolPart } from "@output/core";
+import { normalizeParts, type DiffPart, type OutputOptions, type Part, type ReasoningPart, type TextPart, type ToolCallViewOptions, type ToolPart } from "../index";
 import { useMemo, type ComponentType, type CSSProperties } from "react";
 import { Output } from "./index";
 import { Diff, Reasoning, ToolCall } from "./views";

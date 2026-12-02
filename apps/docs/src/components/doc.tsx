@@ -1,4 +1,4 @@
-import { Output } from "@output/react";
+import { Output } from "output-ui/react";
 import { useState, type ReactNode } from "react";
 import { useRuntime } from "../runtime";
 

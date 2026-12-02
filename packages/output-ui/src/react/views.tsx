@@ -11,7 +11,7 @@ import {
   type ReasoningPart,
   type ToolCallViewOptions,
   type ToolPart,
-} from "@output/core";
+} from "../index";
 import { useEffect, useLayoutEffect, useRef } from "react";
 
 const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;

@@ -2,8 +2,8 @@
 import { act, render } from "@testing-library/react";
 import { createRef } from "react";
 import { describe, expect, it } from "vitest";
-import { Output } from "../src/index";
-import type { Output as Handle } from "@output/core";
+import { Output } from "../../src/react/index";
+import type { Output as Handle } from "../../src/index";
 
 describe("<Output>", () => {
   it("renders a growing string and settles when streaming stops", async () => {

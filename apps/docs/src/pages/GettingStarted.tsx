@@ -1,4 +1,4 @@
-import { Output } from "@output/react";
+import { Output } from "output-ui/react";
 import { Callout, Code, Example, H2, Md, PageHeader } from "../components/doc";
 import { useReplay } from "../components/replay";
 import { skyAnswer } from "../content/samples";
@@ -10,31 +10,31 @@ export function GettingStarted() {
       <PageHeader
         eyebrow="Start"
         title="Getting started"
-        lede="Install two packages, load three typefaces, and render your first streamed answer. About five minutes."
+        lede="Install the package, load three typefaces, and render your first streamed answer. About five minutes."
       />
 
       <H2>Install</H2>
       <Md>{`
-        \`@output/core\` is the framework-free renderer. \`@output/react\` wraps it in components for React 18 and newer. The
+        \`output-ui\` is one package. Its main entry is the framework-free renderer, and \`output-ui/react\` wraps it in
+        components for React 18 and newer. React is an optional peer dependency, so it is only needed if you use the components. The
         typefaces are not bundled, so you choose how they load. The defaults expect Literata for prose, Inter for interface text,
         and JetBrains Mono for code.
       `}</Md>
       <Code lang="bash">{`
-        pnpm add @output/react @output/core
+        pnpm add output-ui
         pnpm add @fontsource-variable/literata @fontsource-variable/inter @fontsource-variable/jetbrains-mono
       `}</Code>
 
       <H2>Load the styles</H2>
       <Md>{`
-        Import the faces once, near the root of your app, followed by the base styles and at least one theme. Literata's optical
+        Import the faces once, near the root of your app, followed by the library's styles, which include both themes. Literata's optical
         size axis (\`opsz.css\`) is what lets body text and headings each get letterforms drawn for their size.
       `}</Md>
       <Code>{`
         import "@fontsource-variable/literata/opsz.css";
         import "@fontsource-variable/inter";
         import "@fontsource-variable/jetbrains-mono";
-        import "@output/core/styles.css";
-        import "@output/core/themes/reader.css";
+        import "output-ui/styles.css";
       `}</Code>
 
       <H2>Render a message</H2>
@@ -67,7 +67,7 @@ export function GettingStarted() {
         this.
       `}</Md>
       <Code lang="ts">{`
-        import { createOutput } from "@output/core";
+        import { createOutput } from "output-ui";
 
         const out = createOutput(document.querySelector("#answer")!, { theme: "reader" });
         for await (const chunk of stream) out.append(chunk);
@@ -80,7 +80,7 @@ export function GettingStarted() {
         as they are.
       `}</Md>
       <Code>{`
-        import { Turn } from "@output/react";
+        import { Turn } from "output-ui/react";
 
         <Turn parts={message.parts} streaming={status === "streaming"} />;
       `}</Code>
@@ -101,7 +101,7 @@ function FirstExample() {
       title="A streamed answer"
       code={`
         import { useChat } from "@ai-sdk/react";
-        import { Output } from "@output/react";
+        import { Output } from "output-ui/react";
 
         export function Answer() {
           const { messages, status } = useChat();

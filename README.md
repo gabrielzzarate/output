@@ -10,25 +10,25 @@ It is built for streaming. Text that is still arriving stays ragged-right and ne
 
 | Package | What it is |
 | --- | --- |
-| [`@output/core`](packages/core) | Framework-free renderer: streaming block parser, markdown rendering, themes, optimal line breaking. |
-| [`@output/react`](packages/react) | `<Output>` component for React 18+. |
+| [`output-ui`](packages/output-ui) | The library. Entry points: `output-ui` (framework-free renderer), `output-ui/react` (components for React 18+), `output-ui/linebreak` (the Knuth-Plass line breaker on its own), `output-ui/shiki`, `output-ui/diffs`, and `output-ui/styles.css` (base styles and both themes). |
 | [`playground`](apps/playground) | Replays recorded answers side by side against plain react-markdown. |
 | [`docs`](apps/docs) | The documentation site: guides, API reference, and live examples, typeset by the library itself. |
 
 ## Quick start
 
 ```bash
-pnpm add @output/react @output/core
+pnpm add output-ui
 pnpm add @fontsource-variable/literata @fontsource-variable/inter @fontsource-variable/jetbrains-mono
 ```
+
+React is an optional peer dependency, needed only for `output-ui/react`.
 
 ```tsx
 import "@fontsource-variable/literata/opsz.css";
 import "@fontsource-variable/inter";
 import "@fontsource-variable/jetbrains-mono";
-import "@output/core/styles.css";
-import "@output/core/themes/reader.css";
-import { Output } from "@output/react";
+import "output-ui/styles.css";
+import { Output } from "output-ui/react";
 
 <Output source={message.text} streaming={status === "streaming"} />;
 ```
@@ -38,7 +38,7 @@ import { Output } from "@output/react";
 Without React:
 
 ```ts
-import { createOutput } from "@output/core";
+import { createOutput } from "output-ui";
 
 const out = createOutput(element, { theme: "reader" });
 for await (const chunk of stream) out.append(chunk);
@@ -50,7 +50,7 @@ out.end();
 `<Turn>` renders every part of an assistant message: reasoning, tool calls, diffs, and text. Pass AI SDK UI message parts as they are, or this library's own parts.
 
 ```tsx
-import { Turn } from "@output/react";
+import { Turn } from "output-ui/react";
 
 <Turn parts={message.parts} streaming={status === "streaming"} />;
 ```
@@ -76,7 +76,7 @@ Without React, `createTurn(element, options).setParts(parts, { streaming })` doe
 Fenced ` ```diff ` blocks that hold a real patch are shown as diffs, and so are edits inside tool calls. For full highlighting and word-level change marks, add Pierre's renderer ([diffs.com](https://diffs.com)). Load it lazily:
 
 ```ts
-const { createPierreDiffRenderer } = await import("@output/core/diffs"); // needs @pierre/diffs
+const { createPierreDiffRenderer } = await import("output-ui/diffs"); // needs @pierre/diffs
 const diff = createPierreDiffRenderer({ diffStyle: "unified" });
 // <Turn diff={diff} ... />  or  <Output diff={diff} ... />
 ```
@@ -88,7 +88,7 @@ Without it, diffs fall back to a built-in plain view.
 Highlighting uses Shiki and is optional. Load it lazily so it never blocks text:
 
 ```ts
-const { createShikiHighlighter } = await import("@output/core/shiki");
+const { createShikiHighlighter } = await import("output-ui/shiki");
 const highlight = await createShikiHighlighter();
 // <Output highlight={highlight} ... />  or  out.update({ highlight })
 ```

@@ -16,10 +16,10 @@ export interface OutputOptions {
   justify?: "auto" | boolean;
   /** Hyphenation for justified text. Defaults to English; false turns it off. */
   hyphenate?: Hyphenator | false;
-  /** Code highlighter, for example from `@output/core/shiki`. */
+  /** Code highlighter, for example from `output-ui/shiki`. */
   highlight?: Highlighter;
   /**
-   * Renders finished diffs, for example from `@output/core/diffs` (built on
+   * Renders finished diffs, for example from `output-ui/diffs` (built on
    * Pierre's diffs library). Without one, diffs use a plain built-in view.
    */
   diff?: DiffRenderer;

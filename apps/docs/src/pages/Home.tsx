@@ -1,4 +1,4 @@
-import { Diff, Output, Turn } from "@output/react";
+import { Diff, Output, Turn } from "output-ui/react";
 import { useState } from "react";
 import { Code, Md, Seg } from "../components/doc";
 import { useAgentReplay, useReplay } from "../components/replay";
@@ -63,7 +63,7 @@ function Hero() {
           <a className="doc-btn" href="/examples">
             See examples
           </a>
-          <CopyCommand command="pnpm add @output/react @output/core" />
+          <CopyCommand command="pnpm add output-ui" />
         </div>
       </div>
 
@@ -212,9 +212,8 @@ function QuickStart() {
       </div>
       <div className="quickstart-code">
         <Code>{`
-          import "@output/core/styles.css";
-          import "@output/core/themes/reader.css";
-          import { Output } from "@output/react";
+          import "output-ui/styles.css";
+          import { Output } from "output-ui/react";
 
           <Output source={message.text} streaming={status === "streaming"} />;
         `}</Code>

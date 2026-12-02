@@ -1,4 +1,4 @@
-import type { Part } from "@output/react";
+import type { Part } from "output-ui/react";
 import { tokenize } from "./samples";
 
 const reasoning = `The user says the retry helper sometimes fires two retries at once. That smells like shared mutable state read across an await. I should read \`src/net/retry.ts\` first, then look at how \`state.backoff\` is read and written.`;

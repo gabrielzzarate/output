@@ -4,9 +4,7 @@ import "@fontsource-variable/literata/opsz.css";
 import "@fontsource-variable/literata/opsz-italic.css";
 import "@fontsource-variable/inter";
 import "@fontsource-variable/jetbrains-mono";
-import "@output/core/styles.css";
-import "@output/core/themes/reader.css";
-import "@output/core/themes/compact.css";
+import "output-ui/styles.css";
 import "./playground.css";
 import { App } from "./App";
 

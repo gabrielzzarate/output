@@ -42,8 +42,8 @@ const sections: { heading: string; pages: Page[] }[] = [
   {
     heading: "Reference",
     pages: [
-      { path: "/docs/api/react", title: "@output/react", component: ReactApi },
-      { path: "/docs/api/core", title: "@output/core", component: CoreApi },
+      { path: "/docs/api/react", title: "output-ui/react", component: ReactApi },
+      { path: "/docs/api/core", title: "output-ui", component: CoreApi },
     ],
   },
 ];

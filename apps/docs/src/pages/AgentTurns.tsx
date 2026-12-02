@@ -1,4 +1,4 @@
-import { Turn, type ToolPart } from "@output/react";
+import { Turn, type ToolPart } from "output-ui/react";
 import { Code, Example, H2, Md, PageHeader } from "../components/doc";
 import { useAgentReplay } from "../components/replay";
 import { useRuntime } from "../runtime";
@@ -67,7 +67,7 @@ export function AgentTurns() {
         text renderer can still hand off to \`<Output>\`.
       `}</Md>
       <Code>{`
-        import { Turn, Output, type TurnComponents } from "@output/react";
+        import { Turn, Output, type TurnComponents } from "output-ui/react";
 
         const components: TurnComponents = {
           ToolCall: ({ call }) =>
@@ -84,7 +84,7 @@ export function AgentTurns() {
 
       <H2>Without React</H2>
       <Code lang="ts">{`
-        import { createTurn } from "@output/core";
+        import { createTurn } from "output-ui";
 
         const turn = createTurn(el, { theme: "compact", tools: { label: myLabels } });
         onMessageUpdate((message, streaming) => turn.setParts(message.parts, { streaming }));

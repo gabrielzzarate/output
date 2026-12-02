@@ -1,4 +1,4 @@
-import { Output } from "@output/react";
+import { Output } from "output-ui/react";
 import { useState, type CSSProperties } from "react";
 import { Code, Example, H2, Md, PageHeader, Seg } from "../components/doc";
 import { skyAnswer } from "../content/samples";
@@ -37,12 +37,10 @@ export function Theming() {
       <H2>Built-in themes</H2>
       <Md>{`
         **Reader** is built for long-form reading: a serif with optical sizes, generous leading, and a 40rem measure. It is the default. **Compact**
-        swaps in the interface sans at a smaller size, for chat sidebars and coding harnesses. Import the CSS for each theme you use,
-        then choose one with \`theme\`.
+        swaps in the interface sans at a smaller size, for chat sidebars and coding harnesses. Both are in \`output-ui/styles.css\`; choose
+        one with \`theme\`.
       `}</Md>
       <Code>{`
-        import "@output/core/themes/compact.css";
-
         <Output source={text} theme="compact" />;
       `}</Code>
 
