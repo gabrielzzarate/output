@@ -49,7 +49,7 @@ function Hero() {
       <div className="hero-copy">
         <p className="doc-eyebrow">A renderer for LLM and agent output</p>
         <h1 className="hero-title">
-          Make model output read like a <em>well‑set book.</em>
+          Improve the readability of your <em>agent output.</em>
         </h1>
         <p className="hero-lede">
           <code>output</code> renders what a model streams (prose, code, diffs, reasoning, and tool calls) with real text faces, a
@@ -145,7 +145,7 @@ function JustifyFeature() {
     <section className="feature">
       <div className="feature-copy">
         <p className="feature-num">02</p>
-        <h2>Typeset like a book</h2>
+        <h2>Justified without rivers</h2>
         <p>
           Browsers justify one line at a time and leave rivers. Here each settled paragraph is measured in its real font, given
           hyphenation points from Liang's patterns, and broken where spacing stays most even across the whole paragraph.
@@ -182,7 +182,7 @@ function DiffFeature() {
     <section className="feature">
       <div className="feature-copy">
         <p className="feature-num">03</p>
-        <h2>Diffs by Pierre</h2>
+        <h2>Beautiful Diffs</h2>
         <p>
           Edits inside tool calls and fenced <code>diff</code> blocks are shown as diffs, with Shiki highlighting and word-level
           change marks from <a href="https://diffs.com">Pierre's renderer</a>. While a diff is still streaming, a light built-in

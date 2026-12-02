@@ -32,7 +32,7 @@ Leading, the vertical distance between lines, should grow with the measure. Long
 
 ## Justification and hyphenation
 
-Justified text gives a page a calm, even texture, which is why books have used it for centuries. Done carelessly it does the opposite. Browsers justify one line at a time, stretching whatever spaces happen to fall on that line, and the result is uneven gaps that line up vertically into distracting rivers of white. Typesetting systems such as TeX instead consider the whole paragraph at once, choosing the combination of line breaks that keeps spacing most uniform throughout, and they hyphenate long words when that produces a better paragraph. With that care, justified text is a genuine improvement; without it, ragged-right is the safer choice.
+Justified text gives a page a calm, even texture. Done carelessly it does the opposite. Browsers justify one line at a time, stretching whatever spaces happen to fall on that line, and the result is uneven gaps that line up vertically into distracting rivers of white. Typesetting systems such as TeX instead consider the whole paragraph at once, choosing the combination of line breaks that keeps spacing most uniform throughout, and they hyphenate long words when that produces a better paragraph. With that care, justified text is a genuine improvement; without it, ragged-right is the safer choice.
 
 ## Typeface
 
